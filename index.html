@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#ffffff">
+  <title>Peter & Jane • Flashcards</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // iOS standalone mode: prevent bounce scrolling on body
+    document.addEventListener('touchmove', function(e){ if(document.body.classList.contains('lock-scroll')) e.preventDefault(); }, {passive:false});
+  </script>
+</head>
+<body class="lock-scroll">
+  <div id="app">
+    <header>
+      <div id="progress"><span id="count">1</span>/<span id="total">100</span></div>
+      <button id="settingsBtn" aria-label="Open settings" title="Settings">⚙️</button>
+    </header>
+
+    <main id="card" tabindex="0" role="button" aria-label="Flashcard">
+      <div id="word">FISH</div>
+      <div id="hint">Tap to hear • Swipe left/right</div>
+    </main>
+
+    <footer>
+      <button id="prevBtn" aria-label="Previous card">◀︎</button>
+      <button id="speakBtn" aria-label="Speak word">►</button>
+      <button id="nextBtn" aria-label="Next card">▶︎</button>
+    </footer>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form method="dialog">
+      <h3>Settings</h3>
+      <label>Voice
+        <select id="voiceSelect"></select>
+      </label>
+      <label class="inline">
+        <input type="checkbox" id="shuffleToggle">
+        Shuffle
+      </label>
+      <label class="inline">
+        <input type="checkbox" id="loopToggle" checked>
+        Loop
+      </label>
+      <label>
+        Word List
+        <select id="listSelect">
+          <option value="ladybird_sample">Ladybird (sample placeholder)</option>
+          <option value="custom">Custom (paste below)</option>
+        </select>
+      </label>
+      <textarea id="customList" placeholder="Paste your exact 100 Peter & Jane words here, one per line"></textarea>
+      <menu>
+        <button id="resetProgress" type="button">Reset Progress</button>
+        <button value="cancel">Close</button>
+        <button id="saveSettings" value="default">Save</button>
+      </menu>
+      <p class="note">Note: The built‑in list is a placeholder of common words. Replace with the official first 100 words from the Peter & Jane Ladybird series if you have them.</p>
+    </form>
+  </dialog>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
